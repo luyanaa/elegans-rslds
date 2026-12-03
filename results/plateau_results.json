@@ -1,0 +1,136 @@
+{
+  "reference": {
+    "W14_linear": 0.2409,
+    "PC30_linear": 0.3188,
+    "cells_linear": 0.3354,
+    "cells_RBF": 0.3472
+  },
+  "ledger": [
+    {
+      "variant": "PC30_linear",
+      "r2": 0.3188,
+      "delta": 0.0,
+      "note": "reference"
+    },
+    {
+      "variant": "PC30_kmeans6_state",
+      "r2": 0.33437680388200025,
+      "delta": 0.015576803882000279,
+      "note": "improve",
+      "seconds": 0.9
+    },
+    {
+      "variant": "PC60_kmeans6_state",
+      "r2": 0.31950111112862417,
+      "delta": -0.01487569275337608,
+      "note": "worsened",
+      "seconds": 1.1
+    },
+    {
+      "variant": "PC60_MLP",
+      "r2": 0.3354819382193237,
+      "delta": 0.0011051343373234546,
+      "note": "unchanged",
+      "seconds": 2.4
+    },
+    {
+      "variant": "PC30_MLP",
+      "r2": 0.33617786061011373,
+      "delta": 0.0018010567281134815,
+      "note": "unchanged",
+      "seconds": 2.4
+    },
+    {
+      "variant": "PC60_RBF",
+      "r2": 0.2657225786836221,
+      "delta": -0.06865422519837816,
+      "note": "worsened",
+      "seconds": 1.8
+    },
+    {
+      "variant": "cells_kmeans6_state",
+      "r2": 0.3403612125639435,
+      "delta": 0.005984408681943276,
+      "note": "improve",
+      "seconds": 10.9
+    },
+    {
+      "variant": "PC100_linear",
+      "r2": 0.3294129474040664,
+      "delta": -0.010948265159877124,
+      "note": "worsened",
+      "seconds": 1.0
+    },
+    {
+      "variant": "PC80_linear",
+      "r2": 0.33888735151915306,
+      "delta": -0.0014738610447904699,
+      "note": "unchanged",
+      "seconds": 1.2
+    },
+    {
+      "variant": "PC70_linear",
+      "r2": 0.3409134578784953,
+      "delta": 0.0005522453145517803,
+      "note": "unchanged",
+      "seconds": 1.0
+    },
+    {
+      "variant": "PC50_linear",
+      "r2": 0.3370020557962931,
+      "delta": -0.0033591567676504175,
+      "note": "unchanged",
+      "seconds": 0.8
+    },
+    {
+      "variant": "PC40_linear",
+      "r2": 0.33045631595617214,
+      "delta": -0.009904896607771385,
+      "note": "worsened",
+      "seconds": 0.8
+    },
+    {
+      "variant": "W14_lag3_linear",
+      "r2": 0.2698666259044443,
+      "delta": -0.0704945866594992,
+      "note": "worsened",
+      "seconds": 0.0
+    }
+  ],
+  "last_improvement": {
+    "variant": "cells_kmeans6_state",
+    "r2": 0.3403612125639435,
+    "delta": 0.005984408681943276,
+    "note": "improve",
+    "seconds": 10.9
+  },
+  "best": {
+    "variant": "PC70_linear",
+    "r2": 0.3409134578784953,
+    "delta": 0.0005522453145517803,
+    "note": "unchanged",
+    "seconds": 1.0
+  },
+  "sigma": 0.005,
+  "stability": {
+    "cells_kmeans6_state": {
+      "mean": 0.3372389755424863,
+      "std": 0.0028582949368002853,
+      "per_seed": [
+        0.3403612125639435,
+        0.33790125576005375,
+        0.3334544583034616
+      ]
+    },
+    "PC70_linear": {
+      "mean": 0.33611896072264824,
+      "std": 0.004741197189523732,
+      "per_seed": [
+        0.3409134578784953,
+        0.33778102538120347,
+        0.32966239890824584
+      ]
+    }
+  },
+  "n_animals": 6
+}

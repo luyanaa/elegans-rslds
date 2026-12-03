@@ -1,0 +1,83 @@
+[{"stream_name":"stderr","time":12.793765013,"data":"/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:435: UserWarning: \n"}
+,{"stream_name":"stderr","time":12.793841158,"data":"    Found GPU0 Tesla P100-PCIE-16GB which is of cuda capability 6.0.\n"}
+,{"stream_name":"stderr","time":12.793847853,"data":"    Minimum and Maximum cuda capability supported by this version of PyTorch is\n"}
+,{"stream_name":"stderr","time":12.793850459,"data":"    (7.0) - (12.0)\n"}
+,{"stream_name":"stderr","time":12.793852808,"data":"    \n"}
+,{"stream_name":"stderr","time":12.793855068,"data":"  queued_call()\n"}
+,{"stream_name":"stderr","time":12.793857265,"data":"/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:435: UserWarning: \n"}
+,{"stream_name":"stderr","time":12.793859947,"data":"    Please install PyTorch with a following CUDA\n"}
+,{"stream_name":"stderr","time":12.793862155,"data":"    configurations:  12.6 following instructions at\n"}
+,{"stream_name":"stderr","time":12.793864469,"data":"    https://pytorch.org/get-started/locally/\n"}
+,{"stream_name":"stderr","time":12.793866742,"data":"    \n"}
+,{"stream_name":"stderr","time":12.793868881,"data":"  queued_call()\n"}
+,{"stream_name":"stderr","time":12.794016155,"data":"/usr/local/lib/python3.12/dist-packages/torch/cuda/__init__.py:435: UserWarning: \n"}
+,{"stream_name":"stderr","time":12.794024568,"data":"Tesla P100-PCIE-16GB with CUDA capability sm_60 is not compatible with the current PyTorch installation.\n"}
+,{"stream_name":"stderr","time":12.794028941,"data":"The current PyTorch install supports CUDA capabilities sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120.\n"}
+,{"stream_name":"stderr","time":12.79403263,"data":"If you want to use the Tesla P100-PCIE-16GB GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/\n"}
+,{"stream_name":"stderr","time":12.794036202000001,"data":"\n"}
+,{"stream_name":"stderr","time":12.794039425,"data":"  queued_call()\n"}
+,{"stream_name":"stdout","time":13.112662494,"data":"torch unusable on GPU: CUDA error: no kernel image is available for execution on the device\n"}
+,{"stream_name":"stdout","time":13.112708489,"data":"Search for `cudaErrorNoKernelImageForDevice' in htt\n"}
+,{"stream_name":"stdout","time":13.112713506,"data":"installing torch==2.7.1+cu121 ...\n"}
+,{"stream_name":"stderr","time":16.613568829,"data":"ERROR: Could not find a version that satisfies the requirement torch==2.7.1 (from versions: 2.2.0+cu121, 2.2.1+cu121, 2.2.2+cu121, 2.3.0+cu121, 2.3.1+cu121, 2.4.0+cu121, 2.4.1+cu121, 2.5.0+cu121, 2.5.1+cu121)\n"}
+,{"stream_name":"stderr","time":16.613710284,"data":"ERROR: No matching distribution found for torch==2.7.1\n"}
+,{"stream_name":"stdout","time":16.701799354,"data":"after install: False CUDA error: no kernel image is available for execution on the device\n"}
+,{"stream_name":"stdout","time":16.70184908,"data":"Search for `cudaErrorNoKernelImageForDevice' in htt\n"}
+,{"stream_name":"stdout","time":16.70185928,"data":"torch 2.10.0+cu128 cuda True\n"}
+,{"stream_name":"stdout","time":16.701864046,"data":"gpu Tesla P100-PCIE-16GB\n"}
+,{"stream_name":"stdout","time":16.712598286,"data":"running: /usr/bin/python3 /kaggle/working/bakeoff.py --mode full --data /kaggle/input/datasets/robinlu2001/tderica-bakeoff/bakeoff_data.npz --out /kaggle/working/results/bakeoff_results.json --epochs 300 --rollouts 4 --device cpu\n"}
+,{"stream_name":"stdout","time":2474.38589879,"data":"device=cpu  animals=6  epochs=300 rollouts=4\n"}
+,{"stream_name":"stdout","time":2474.385958161,"data":"animal1  deepar     corr_mse=0.080 std_ratio=7.926 tail_decay=0.977 wasserstein=0.542 kl_mean=1.702 kernel_transition=2.021 range_overlap=0.077 seconds=129.200\n"}
+,{"stream_name":"stdout","time":2474.385977246,"data":"animal1  diffusion  corr_mse=0.032 std_ratio=0.812 tail_decay=0.844 wasserstein=0.028 kl_mean=0.422 kernel_transition=0.099 range_overlap=0.610 seconds=144.500\n"}
+,{"stream_name":"stdout","time":2474.385981262,"data":"animal1  diffusion_state corr_mse=0.058 std_ratio=0.898 tail_decay=0.908 wasserstein=0.026 kl_mean=0.732 kernel_transition=0.096 range_overlap=0.626 seconds=151.600\n"}
+,{"stream_name":"stdout","time":2474.385985093,"data":"animal1  magi_lite  corr_mse=0.118 std_ratio=1.805 tail_decay=0.747 wasserstein=0.083 kl_mean=0.813 kernel_transition=0.240 range_overlap=0.575 seconds=2.500\n"}
+,{"stream_name":"stdout","time":2474.385988964,"data":"animal1  rslsd_lite corr_mse=0.062 std_ratio=1.047 tail_decay=0.984 wasserstein=0.011 kl_mean=0.144 kernel_transition=0.021 range_overlap=0.696 seconds=2.200\n"}
+,{"stream_name":"stdout","time":2474.385992668,"data":"animal2  deepar     corr_mse=0.430 std_ratio=3.170 tail_decay=0.323 wasserstein=0.437 kl_mean=1.868 kernel_transition=1.525 range_overlap=0.280 seconds=114.500\n"}
+,{"stream_name":"stdout","time":2474.385996374,"data":"animal2  diffusion  corr_mse=0.070 std_ratio=0.912 tail_decay=0.920 wasserstein=0.021 kl_mean=0.388 kernel_transition=0.077 range_overlap=0.504 seconds=143.500\n"}
+,{"stream_name":"stdout","time":2474.386000118,"data":"animal2  diffusion_state corr_mse=0.062 std_ratio=0.966 tail_decay=0.843 wasserstein=0.035 kl_mean=0.637 kernel_transition=0.136 range_overlap=0.570 seconds=146.000\n"}
+,{"stream_name":"stdout","time":2474.386003853,"data":"animal2  magi_lite  corr_mse=0.246 std_ratio=1.531 tail_decay=1.131 wasserstein=0.064 kl_mean=2.771 kernel_transition=0.236 range_overlap=0.644 seconds=2.500\n"}
+,{"stream_name":"stdout","time":2474.386007582,"data":"animal2  rslsd_lite corr_mse=0.100 std_ratio=1.272 tail_decay=1.239 wasserstein=0.016 kl_mean=0.219 kernel_transition=0.033 range_overlap=0.524 seconds=2.300\n"}
+,{"stream_name":"stdout","time":2474.386011301,"data":"animal4  deepar     corr_mse=0.113 std_ratio=8.571 tail_decay=0.834 wasserstein=0.476 kl_mean=1.906 kernel_transition=2.205 range_overlap=0.055 seconds=112.700\n"}
+,{"stream_name":"stdout","time":2474.38601498,"data":"animal4  diffusion  corr_mse=0.056 std_ratio=1.000 tail_decay=1.023 wasserstein=0.042 kl_mean=1.029 kernel_transition=0.175 range_overlap=0.432 seconds=142.200\n"}
+,{"stream_name":"stdout","time":2474.386020728,"data":"animal4  diffusion_state corr_mse=0.088 std_ratio=0.941 tail_decay=1.002 wasserstein=0.016 kl_mean=0.428 kernel_transition=0.062 range_overlap=0.547 seconds=144.300\n"}
+,{"stream_name":"stdout","time":2474.386024531,"data":"animal4  magi_lite  corr_mse=0.146 std_ratio=1.520 tail_decay=1.336 wasserstein=0.053 kl_mean=2.448 kernel_transition=0.144 range_overlap=0.579 seconds=2.400\n"}
+,{"stream_name":"stdout","time":2474.386028323,"data":"animal4  rslsd_lite corr_mse=0.075 std_ratio=1.172 tail_decay=1.142 wasserstein=0.012 kl_mean=0.211 kernel_transition=0.032 range_overlap=0.613 seconds=2.300\n"}
+,{"stream_name":"stdout","time":2474.386032006,"data":"animal5  deepar     corr_mse=0.131 std_ratio=4.020 tail_decay=0.706 wasserstein=0.455 kl_mean=2.582 kernel_transition=1.909 range_overlap=0.155 seconds=114.800\n"}
+,{"stream_name":"stdout","time":2474.386035685,"data":"animal5  diffusion  corr_mse=0.063 std_ratio=1.032 tail_decay=0.874 wasserstein=0.032 kl_mean=0.539 kernel_transition=0.129 range_overlap=0.461 seconds=145.200\n"}
+,{"stream_name":"stdout","time":2474.38603939,"data":"animal5  diffusion_state corr_mse=0.139 std_ratio=1.043 tail_decay=0.954 wasserstein=0.044 kl_mean=0.747 kernel_transition=0.172 range_overlap=0.541 seconds=144.900\n"}
+,{"stream_name":"stdout","time":2474.386043102,"data":"animal5  magi_lite  corr_mse=0.146 std_ratio=1.636 tail_decay=0.906 wasserstein=0.071 kl_mean=3.447 kernel_transition=0.228 range_overlap=0.600 seconds=2.400\n"}
+,{"stream_name":"stdout","time":2474.386050327,"data":"animal5  rslsd_lite corr_mse=0.068 std_ratio=1.156 tail_decay=1.621 wasserstein=0.013 kl_mean=0.200 kernel_transition=0.024 range_overlap=0.572 seconds=2.300\n"}
+,{"stream_name":"stdout","time":2474.386054103,"data":"animal6  deepar     corr_mse=0.303 std_ratio=5.346 tail_decay=0.716 wasserstein=0.445 kl_mean=1.535 kernel_transition=1.627 range_overlap=0.109 seconds=112.400\n"}
+,{"stream_name":"stdout","time":2474.386057805,"data":"animal6  diffusion  corr_mse=0.045 std_ratio=0.827 tail_decay=0.913 wasserstein=0.035 kl_mean=0.640 kernel_transition=0.126 range_overlap=0.605 seconds=142.600\n"}
+,{"stream_name":"stdout","time":2474.386061491,"data":"animal6  diffusion_state corr_mse=0.068 std_ratio=1.005 tail_decay=0.743 wasserstein=0.052 kl_mean=0.656 kernel_transition=0.182 range_overlap=0.639 seconds=142.700\n"}
+,{"stream_name":"stdout","time":2474.386065211,"data":"animal6  magi_lite  corr_mse=0.132 std_ratio=1.639 tail_decay=1.593 wasserstein=0.107 kl_mean=1.737 kernel_transition=0.333 range_overlap=0.663 seconds=2.400\n"}
+,{"stream_name":"stdout","time":2474.38606925,"data":"animal6  rslsd_lite corr_mse=0.052 std_ratio=1.172 tail_decay=1.236 wasserstein=0.023 kl_mean=0.292 kernel_transition=0.067 range_overlap=0.636 seconds=2.200\n"}
+,{"stream_name":"stdout","time":2474.386073374,"data":"animal7  deepar     corr_mse=0.274 std_ratio=3.599 tail_decay=0.226 wasserstein=0.300 kl_mean=2.678 kernel_transition=1.465 range_overlap=0.256 seconds=112.000\n"}
+,{"stream_name":"stdout","time":2474.386077122,"data":"animal7  diffusion  corr_mse=0.035 std_ratio=0.975 tail_decay=0.870 wasserstein=0.026 kl_mean=0.474 kernel_transition=0.111 range_overlap=0.507 seconds=140.700\n"}
+,{"stream_name":"stdout","time":2474.386080888,"data":"animal7  diffusion_state corr_mse=0.036 std_ratio=0.938 tail_decay=0.923 wasserstein=0.024 kl_mean=0.533 kernel_transition=0.092 range_overlap=0.634 seconds=145.600\n"}
+,{"stream_name":"stdout","time":2474.386084625,"data":"animal7  magi_lite  corr_mse=0.121 std_ratio=1.818 tail_decay=0.602 wasserstein=0.065 kl_mean=1.443 kernel_transition=0.206 range_overlap=0.535 seconds=2.400\n"}
+,{"stream_name":"stdout","time":2474.386088313,"data":"animal7  rslsd_lite corr_mse=0.053 std_ratio=1.002 tail_decay=0.758 wasserstein=0.014 kl_mean=0.307 kernel_transition=0.032 range_overlap=0.713 seconds=2.200\n"}
+,{"stream_name":"stdout","time":2474.386092045,"data":"\n"}
+,{"stream_name":"stdout","time":2474.386095291,"data":"=== aggregate (mean over animals) ===\n"}
+,{"stream_name":"stdout","time":2474.386098707,"data":"model          corr_mse    std_ratio   tail_decay  wasserstein      kl_mean kernel_transition range_overlap\n"}
+,{"stream_name":"stdout","time":2474.386102308,"data":"deepar           0.2217       5.4387       0.6303       0.4425       2.0452       1.7921       0.1553\n"}
+,{"stream_name":"stdout","time":2474.386105788,"data":"diffusion        0.0501       0.9263       0.9073       0.0307       0.5818       0.1195       0.5199\n"}
+,{"stream_name":"stdout","time":2474.386109254,"data":"diffusion_state       0.0752       0.9651       0.8956       0.0329       0.6222       0.1232       0.5929\n"}
+,{"stream_name":"stdout","time":2474.386112815,"data":"magi_lite        0.1514       1.6581       1.0525       0.0739       2.1097       0.2314       0.5993\n"}
+,{"stream_name":"stdout","time":2474.386116302,"data":"rslsd_lite       0.0682       1.1370       1.1633       0.0148       0.2291       0.0348       0.6258\n"}
+,{"stream_name":"stdout","time":2474.386119811,"data":"wrote /kaggle/working/results/bakeoff_results.json\n"}
+,{"stream_name":"stdout","time":2478.467493427,"data":"\n"}
+,{"stream_name":"stdout","time":2478.467526728,"data":"=== aggregate ===\n"}
+,{"stream_name":"stdout","time":2478.467548802,"data":"deepar {'corr_mse': 0.2217, 'std_ratio': 5.4387, 'tail_decay': 0.6303, 'wasserstein': 0.4425, 'kl_mean': 2.0452, 'kernel_transition': 1.7921, 'range_overlap': 0.1553}\n"}
+,{"stream_name":"stdout","time":2478.467553805,"data":"diffusion {'corr_mse': 0.0501, 'std_ratio': 0.9263, 'tail_decay': 0.9073, 'wasserstein': 0.0307, 'kl_mean': 0.5818, 'kernel_transition': 0.1195, 'range_overlap': 0.5199}\n"}
+,{"stream_name":"stdout","time":2478.467580741,"data":"diffusion_state {'corr_mse': 0.0752, 'std_ratio': 0.9651, 'tail_decay': 0.8956, 'wasserstein': 0.0329, 'kl_mean': 0.6222, 'kernel_transition': 0.1232, 'range_overlap': 0.5929}\n"}
+,{"stream_name":"stdout","time":2478.46758579,"data":"magi_lite {'corr_mse': 0.1514, 'std_ratio': 1.6581, 'tail_decay': 1.0525, 'wasserstein': 0.0739, 'kl_mean': 2.1097, 'kernel_transition': 0.2314, 'range_overlap': 0.5993}\n"}
+,{"stream_name":"stdout","time":2478.467589932,"data":"rslsd_lite {'corr_mse': 0.0682, 'std_ratio': 1.137, 'tail_decay': 1.1633, 'wasserstein': 0.0148, 'kl_mean': 0.2291, 'kernel_transition': 0.0348, 'range_overlap': 0.6258}\n"}
+,{"stream_name":"stdout","time":2478.467593839,"data":"DONE\n"}
+,{"stream_name":"stderr","time":2481.637623027,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2481.637656966,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2482.157444935,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2482.157485182,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2482.932416271,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2484.628051586,"data":"[NbConvertApp] Writing 286319 bytes to __results__.html\n"}
+]

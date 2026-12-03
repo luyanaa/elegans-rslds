@@ -1,0 +1,129 @@
+{
+  "aggregate_random": {
+    "cells_linear": 0.335420620775075,
+    "W14_linear": 0.24088373149589604,
+    "W14_rbf": 0.29555912934211553,
+    "PC30_linear": 0.31884254538295126,
+    "PC30_rbf": 0.27306968648783575,
+    "W14_mlp": 0.3143309051255857,
+    "W14_kmeans_state_ridge": 0.31289636393292747,
+    "W14_linear_phasefeat": 0.2482863187305234,
+    "W14_perphase_ridge": 0.2911629978248102
+  },
+  "animals": [
+    {
+      "animal": "animal1",
+      "N": 83,
+      "n": 1140,
+      "r2_random": {
+        "W14_linear": 0.22802997819707377,
+        "W14_rbf": 0.3099125066831852,
+        "cells_linear": 0.3738761713327208,
+        "PC30_linear": 0.3303886824357327,
+        "PC30_rbf": 0.34744084290529204,
+        "W14_mlp": 0.3391921838885366,
+        "W14_kmeans_state_ridge": 0.34619825471243787,
+        "W14_linear_phasefeat": 0.23255412878513038,
+        "W14_perphase_ridge": 0.2605772897453111
+      },
+      "state_dwell_mean": 55.10526315789474,
+      "state_switch_rate": 0.016666666666666666,
+      "period_lattice": 51
+    },
+    {
+      "animal": "animal2",
+      "N": 124,
+      "n": 1140,
+      "r2_random": {
+        "W14_linear": 0.21984944572370205,
+        "W14_rbf": 0.259660984466086,
+        "cells_linear": 0.2931301964767858,
+        "PC30_linear": 0.28733556087733847,
+        "PC30_rbf": 0.22710682399259477,
+        "W14_mlp": 0.27971299510485653,
+        "W14_kmeans_state_ridge": 0.2789418888856524,
+        "W14_linear_phasefeat": 0.22856568294274476,
+        "W14_perphase_ridge": 0.28226304505521604
+      },
+      "state_dwell_mean": 55.8,
+      "state_switch_rate": 0.017543859649122806,
+      "period_lattice": 417
+    },
+    {
+      "animal": "animal4",
+      "N": 124,
+      "n": 1140,
+      "r2_random": {
+        "W14_linear": 0.21128316747086004,
+        "W14_rbf": 0.23853327789159456,
+        "cells_linear": 0.2756035177808909,
+        "PC30_linear": 0.27405827153558004,
+        "PC30_rbf": 0.21457692907881024,
+        "W14_mlp": 0.2535249004567982,
+        "W14_kmeans_state_ridge": 0.26679288453042044,
+        "W14_linear_phasefeat": 0.21294068050314777,
+        "W14_perphase_ridge": 0.20276913245713382
+      },
+      "state_dwell_mean": 46.78260869565217,
+      "state_switch_rate": 0.02017543859649123,
+      "period_lattice": 40
+    },
+    {
+      "animal": "animal5",
+      "N": 141,
+      "n": 1140,
+      "r2_random": {
+        "W14_linear": 0.23327757826962128,
+        "W14_rbf": 0.27305505373335864,
+        "cells_linear": 0.30122931476200604,
+        "PC30_linear": 0.2907188648096723,
+        "PC30_rbf": 0.2248751377426934,
+        "W14_mlp": 0.28344637185979005,
+        "W14_kmeans_state_ridge": 0.278070882530686,
+        "W14_linear_phasefeat": 0.2430524729572822,
+        "W14_perphase_ridge": 0.2895113848124831
+      },
+      "state_dwell_mean": 56.27777777777778,
+      "state_switch_rate": 0.015789473684210527,
+      "period_lattice": 452
+    },
+    {
+      "animal": "animal6",
+      "N": 122,
+      "n": 1140,
+      "r2_random": {
+        "W14_linear": 0.35078543465320666,
+        "W14_rbf": 0.4277170357174491,
+        "cells_linear": 0.4601308015421147,
+        "PC30_linear": 0.4469725066189545,
+        "PC30_rbf": 0.3749555212753963,
+        "W14_mlp": 0.4454393026187756,
+        "W14_kmeans_state_ridge": 0.4192592777027135,
+        "W14_linear_phasefeat": 0.36061016283192665,
+        "W14_perphase_ridge": 0.41256079233165877
+      },
+      "state_dwell_mean": 44.69565217391305,
+      "state_switch_rate": 0.02017543859649123,
+      "period_lattice": 71
+    },
+    {
+      "animal": "animal7",
+      "N": 130,
+      "n": 1140,
+      "r2_random": {
+        "W14_linear": 0.2020767846609123,
+        "W14_rbf": 0.26447591756101957,
+        "cells_linear": 0.30855372275593185,
+        "PC30_linear": 0.2835813860204296,
+        "PC30_rbf": 0.24946286393222764,
+        "W14_mlp": 0.28466967682475697,
+        "W14_kmeans_state_ridge": 0.28811499523565465,
+        "W14_linear_phasefeat": 0.21199478436290864,
+        "W14_perphase_ridge": 0.2992963425470583
+      },
+      "state_dwell_mean": 33.225806451612904,
+      "state_switch_rate": 0.027192982456140352,
+      "period_lattice": 341
+    }
+  ]
+}
