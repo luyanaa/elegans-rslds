@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motif-toolbox"
+version = "0.1.0"
+description = "TDE-RICA motif-space dynamics toolbox for whole-brain C. elegans calcium imaging"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+torch = ["torch"]
+
+[project.scripts]
+motif-toolbox = "motif_toolbox.cli:main"
+
+[tool.setuptools]
+packages = ["motif_toolbox"]

@@ -2,7 +2,7 @@
 
 生成日期 2026-12-03;数据窗口 2026-09-08 ~ 2026-11-12;范围 `/Users/yanlu/Documents/elegans`。
 所有数字直接取自仓内机器可读结果(JSON/NPZ/log),逐项与四份既有报告
-(`bakeoff/results/{SUMMARY,rslsd_vs_gkdr_tderica,gkdr_estimation_report}.md`)核对一致。
+(`results/bakeoff/{SUMMARY,rslsd_vs_gkdr_tderica,gkdr_estimation_report}.md`)核对一致。
 实验结构总览见 `README.md`;本报告是数据的集中整理,不重复各报告的叙述。
 
 ## 0. 摘要
@@ -44,7 +44,7 @@ flowchart LR
 | 主线 1 数据 | 6 虫 idxAnimal 1,2,4,5,6,7;每虫 1141 lattice 帧 | 同上 `tcrsN3` |
 | 主线 2 数据 | 24 样本 `cleandata_smoothened2/<id>_ratio.csv`,145–226 细胞 | Drive |
 | lattice | 5 原始帧/步;窗口 60 lattice 帧 = 300 真实帧 | 各脚本 `STEP=5, L=60` |
-| 切分 | 随机 80/20("modeling")与时间 80/20("predicting");repeat-last 基线 | `linearity_motif_space.py` |
+| 切分 | 随机 80/20("modeling")与时间 80/20("predicting");repeat-last 基线 | `motif_toolbox/linearity.py` |
 
 指标(↓ 越小越好,除标注):corr_mse(相关矩阵 MSE)、std_ratio(≈1)、
 tail_decay(std 末 200/首 200,≈1)、W1(sliced Wasserstein)、KL(逐分量均值)、
@@ -53,7 +53,7 @@ local Jacobian、lag-1(相邻格相关,真实 ≈0.62)、jump ratio(最大/中�
 
 ## 2. 主线 1:motif 空间线性度(2026-09-08)
 
-### 2.1 E0:线性 vs 核(`linearity_motif_space.py` → `results/linearity_results.json`)
+### 2.1 E0:线性 vs 核(`motif_toolbox/linearity.py`,`motif-toolbox e0` → `results/mainline1/linearity_results.json`)
 
 6 虫聚合,每格 R2(vs 测试均值),括号为 Pearson r:
 
@@ -82,7 +82,7 @@ local Jacobian、lag-1(相邻格相关,真实 ≈0.62)、jump ratio(最大/中�
 读法:每虫 LI_cells > LI_comps——细胞空间里核几乎不占便宜,W14 空间核增益更大
 (≈+0.05);但两空间的绝对可预测性都是细胞 > W14。$W$ 滞后一步对所有虫近乎线性。
 
-### 2.2 F1/F2:分段线性与表征(`followups_linearity.py` → `results/followups_results.json`)
+### 2.2 F1/F2:分段线性与表征(`motif_toolbox/followups.py` → `results/mainline1/followups_results.json`)
 
 随机切分聚合 R2:
 
@@ -109,7 +109,7 @@ k-means 状态与刺激相位(周期 P 由总体均值自相关估计):
 | animal6 | 71 | 44.7 | 0.020 |
 | animal7 | 341 | 33.2 | 0.027 |
 
-### 2.3 F3:时间切分漂移稳健计分(`timesplit_driftrobust.py` → `results/timesplit_driftrobust.json`)
+### 2.3 F3:时间切分漂移稳健计分(`motif_toolbox/driftrobust.py` → `results/mainline1/timesplit_driftrobust.json`)
 
 按 P 长度块去均值后的 R2(块 150 / 块 300 lattice 帧),6 虫聚合:
 
@@ -120,7 +120,7 @@ k-means 状态与刺激相位(周期 P 由总体均值自相关估计):
 | W14_linear | −0.309 | −0.207 | −0.105 | 0.178 |
 | W14_kmeans_ridge | −2.437 | −1.967 | −1.701 | 0.112 |
 
-### 2.4 平台搜索(`plateau_search.py` → `results/plateau_results.json`, `plateau_run.log`)
+### 2.4 平台搜索(`motif_toolbox/plateau.py` → `results/mainline1/plateau_results.json`, `plateau_run.log`)
 
 参照(前次运行,同协议):W14 线性 0.241 | W14 RBF 0.296 | W14 MLP 0.314 |
 W14 kmeans6 0.313 | PC30 线性 0.319 | cells 线性 0.335 | cells RBF 0.347。
@@ -150,11 +150,11 @@ W14 kmeans6 0.313 | PC30 线性 0.319 | cells 线性 0.335 | cells RBF 0.347。
 2. W14 表征预测上限低于细胞空间,分段/MLP/PCA 皆不能弥补 → 转向生成模型。
 3. 时间外推无人能预测;漂移吸收后仅细胞线性回到正 R2(0.07)。
 
-## 3. 2A:生成模型 bake-off(`bakeoff/bakeoff.py`,Kaggle GPU,epochs 300)
+## 3. 2A:生成模型 bake-off(`motif_toolbox/bakeoff.py`,Kaggle GPU,epochs 300)
 
 协议:6 虫 14 维 W,条件于前 30 lattice 帧,每模型 4 条 ~1100 帧 rollout,
 池化后对真实 W 打分(无时间对齐),对虫取均值。
-数值取自 canonical `bakeoff/results/bakeoff_results.json`(mode=full):
+数值取自 canonical `results/bakeoff/bakeoff_results.json`(mode=full):
 
 | 模型 | corr_mse ↓ | std ≈1 | tail ≈1 | W1 ↓ | KL ↓ | 核转移 ↓ | 覆盖 ↑ |
 |---|---|---|---|---|---|---|---|
@@ -189,12 +189,12 @@ W14 kmeans6 0.313 | PC30 线性 0.319 | cells 线性 0.335 | cells RBF 0.347。
 rslsd_lite 是最强动力学条目;Pareto 前沿 = diffusion(结构)/ rslsd_lite(动力学与边缘)/
 diffusion_state(覆盖)。DeepAR 差于所有旧模型。
 
-## 4. 2B:rSLDS vs gKDR-GMM 24 样本自由跑(`bakeoff/evaluate_samples.py` 等)
+## 4. 2B:rSLDS vs gKDR-GMM 24 样本自由跑(`motif_toolbox/evaluate_samples.py` 等)
 
 协议:每样本自相关选 50–110 目标细胞(全部按名映入 177 细胞 motif 集,0 缺失);
 gKDR-GMM(Octave 原仓,K∈{3,4,5},kGMM=2,200 行)与 rSLDS-lite(K∈{4,6})
 各自由跑 601 lattice 帧,投影到 14 分量空间用 tderica 套件打分。
-数值取自 `bakeoff/results/compare_tderica_aggregate.json`(n=24):
+数值取自 `results/bakeoff/compare_tderica_aggregate.json`(n=24):
 
 | 指标 ↓ | gKDR K3 | gKDR K4 | gKDR K5 | rSLDS K4 | rSLDS K6 |
 |---|---|---|---|---|---|
@@ -229,9 +229,9 @@ corr 15、覆盖 17;K6 胜 KL 22、核转移 18、corr 15、覆盖 18。gKDR 每
 但原始空间反转——rSLDS 自由跑 per-cell 节奏太噪声驱动(ACF@5 0.26–0.28),
 gKDR K5 反而最接近真实持续性。原始 ACF 是单细胞慢动力学的更严诊断。
 
-## 5. 2C:gKDR-GMM 估计极限(`bakeoff/gkdr_lab/`,numpy 复刻)
+## 5. 2C:gKDR-GMM 估计极限(`motif_toolbox/gkdr.py`+`kdr.py`,numpy 复刻)
 
-移植验证(`validate_port.py`,对照 Octave 工件):selicell 50/50 精确一致;
+移植验证(`motif-toolbox gkdr-validate`,对照 Octave 工件):selicell 50/50 精确一致;
 B 子空间重合 ≤1e-8;GMM 参数差 ≤2e-6;KernelDeriv_chol R 相对差 1.4e-14;
 自由跑统计 std 0.649→0.696、lag-1 0.596→0.630(采样差异)。
 
@@ -310,13 +310,13 @@ lag-1 0.500/0.392/0.276/0.620,jump 427*/11.5/8.8/16.2(*被样本 17 主导;剔�
 
 | 章节 | 数字来源 |
 |---|---|
-| 2.1 E0 | `results/linearity_results.json`(aggregate + animals × splits) |
-| 2.2 F1/F2 | `results/followups_results.json`(aggregate_random + animals) |
-| 2.3 F3 | `results/timesplit_driftrobust.json`(aggregate + animals) |
-| 2.4 平台 | `results/plateau_results.json` + `results/plateau_run.log` |
-| 3 2A | `bakeoff/results/bakeoff_results.json`(canonical,已核);校准/旧模型表出自 `bakeoff/results/SUMMARY.md` |
-| 4 2B | `bakeoff/results/compare_tderica_aggregate.json`(已核);原始空间表出自 `rslsd_vs_gkdr_tderica.md`(源自逐样本 JSON + `rslsd_freerun_*.npz`) |
-| 5 2C | `bakeoff/results/gkdr_lab_c.json` + `gkdr_lab_arms/{200,400,all}/sample*_*.json`;表格出自 `gkdr_estimation_report.md` |
+| 2.1 E0 | `results/mainline1/linearity_results.json`(aggregate + animals × splits) |
+| 2.2 F1/F2 | `results/mainline1/followups_results.json`(aggregate_random + animals) |
+| 2.3 F3 | `results/mainline1/timesplit_driftrobust.json`(aggregate + animals) |
+| 2.4 平台 | `results/mainline1/plateau_results.json` + `results/mainline1/plateau_run.log` |
+| 3 2A | `results/bakeoff/bakeoff_results.json`(canonical,已核);校准/旧模型表出自 `results/bakeoff/SUMMARY.md` |
+| 4 2B | `results/bakeoff/compare_tderica_aggregate.json`(已核);原始空间表出自 `rslsd_vs_gkdr_tderica.md`(源自逐样本 JSON + `rslsd_freerun_*.npz`) |
+| 5 2C | `results/bakeoff/gkdr_lab_c.json` + `results/bakeoff/gkdr_lab_arms/{200,400,all}/sample*_*.json`;表格出自 `gkdr_estimation_report.md` |
 
 ## 附录 A:清理记录(2026-12-03,经批准)
 
@@ -327,3 +327,18 @@ cmp 验证)、`h3_tensors/h3b_contract_tensors.npz`(115 MB,仓内零引用,用�
 
 删除后根目录仅余:4 个主线 1 脚本、`results/`(7 个结果文件)、`bakeoff/`、
 `README.md`、`REPORT.md`。
+
+## 附录 B:toolbox 重构记录(2026-12-03)
+
+本报告正文的全部数字与结论**不变**;重构只移动了代码与产物位置,入口改为可安装包。
+
+- 代码:全部并入 `motif_toolbox/`(21 模块),`pip install -e .` 后经
+  `motif-toolbox <子命令>` 调用(18 个子命令,1:1 对应原脚本;`experiments/` 下
+  有四组一键脚本)。`results/` 根目录旧 7 文件 → `results/mainline1/`;
+  `bakeoff/results/` → `results/bakeoff/`;`bakeoff/bakeoff_data.npz` → `data/`;
+  `bakeoff/gkdr_work/` → `data/gkdr_work/`。
+- 数值路径解耦:外部 Drive 输入(motif .mat、cleandata_smoothened2、TDE-RICA 库)
+  由 `motif_toolbox/paths.py` 统一解析,可用 `ELEGANS_MAT` / `ELEGANS_CLEAN_DIR` /
+  `ELEGANS_TDERICA` 等环境变量覆盖,不再有硬编码绝对路径。
+- 本报告 §7 的机器可读来源均指新位置;历史报告
+  (`results/bakeoff/*.md`)顶部已加迁移注记,其正文路径为重构前旧路径。

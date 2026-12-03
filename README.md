@@ -9,16 +9,16 @@ C. elegans 全脑钙成像数据的动力学建模实验,围绕论文的 **TDE-R
 
 ```mermaid
 flowchart LR
-  subgraph T1["主线 1(根目录,2026-09) motif 空间线性度"]
-    E0["linearity_motif_space.py<br/>E0 线性 vs 核"]
-    F1["followups_linearity.py<br/>F1 分段线性 / F2 表征"]
-    F3["timesplit_driftrobust.py<br/>F3 漂移稳健计分"]
-    PS["plateau_search.py<br/>变体贪心搜索到平台"]
+  subgraph T1["主线 1(motif_toolbox,2026-09) motif 空间线性度"]
+    E0["linearity.py `e0`<br/>E0 线性 vs 核"]
+    F1["followups.py `followups`<br/>F1 分段线性 / F2 表征"]
+    F3["driftrobust.py `driftrobust`<br/>F3 漂移稳健计分"]
+    PS["plateau.py `plateau`<br/>变体贪心搜索到平台"]
   end
-  subgraph T2["主线 2(bakeoff/,2026-09 ~ 11)"]
-    B1["bakeoff.py + Kaggle<br/>2A 生成模型竞赛"]
+  subgraph T2["主线 2(motif_toolbox,2026-09 ~ 11)"]
+    B1["bakeoff.py `bakeoff` + Kaggle<br/>2A 生成模型竞赛"]
     B2["rslsd_freerun / compare_tderica<br/>/ evaluate_samples + Octave 批<br/>2B rSLDS vs gKDR-GMM"]
-    B3["gkdr_lab/*<br/>2C gKDR 估计极限 A/B/C/det"]
+    B3["gkdr.py + lab_a/b/c/det<br/>2C gKDR 估计极限 A/B/C/det"]
   end
   T1 -->|"rSLDS/LDS 在 W 空间的合法性"| B1
   B1 --> B2
@@ -30,7 +30,7 @@ bake-off;2B 中 gKDR-GMM 的自由跑退化引出 2C 的归因研究。
 
 ---
 
-## 主线 1:motif 空间线性度(根目录,2026-09-08)
+## 主线 1:motif 空间线性度(`motif_toolbox`,2026-09-08)
 
 数据:6 只虫(idxAnimal 1,2,4,5,6,7),每只 1141 lattice 帧 × 全记录细胞;z-score 后
 60 帧(=300 真实帧)窗口 → 14 维 W;预测下一 lattice 帧。随机 80/20("modeling")与
@@ -39,10 +39,10 @@ bake-off;2B 中 gKDR-GMM 的自由跑退化引出 2C 的归因研究。
 
 | 实验 | 脚本 | 问题 | 输出 |
 |---|---|---|---|
-| E0 线性度判定 | `linearity_motif_space.py` | 细胞空间 / W14 空间 / W 滞后一步,ridge vs RBF | `results/linearity_results.json`, `linearity.png` |
-| F1–F2 分段与表征 | `followups_linearity.py` | k-means 状态分段 ridge、刺激相位分段、PCA30、MLP 读出 | `results/followups_results.json`, `followups.png` |
-| F3 漂移稳健计分 | `timesplit_driftrobust.py` | 时间切分下按 150/300 帧块去均值再算 R2 | `results/timesplit_driftrobust.json` |
-| 平台搜索 | `plateau_search.py` | 依次加变体,增益 < 0.003 即停 | `results/plateau_results.json`, `plateau_run.log` |
+| E0 线性度判定 | `motif-toolbox e0`(`linearity.py`) | 细胞空间 / W14 空间 / W 滞后一步,ridge vs RBF | `results/mainline1/linearity_results.json`, `linearity.png` |
+| F1–F2 分段与表征 | `motif-toolbox followups`(`followups.py`) | k-means 状态分段 ridge、刺激相位分段、PCA30、MLP 读出 | `results/mainline1/followups_results.json`, `followups.png` |
+| F3 漂移稳健计分 | `motif-toolbox driftrobust`(`driftrobust.py`) | 时间切分下按 150/300 帧块去均值再算 R2 | `results/mainline1/timesplit_driftrobust.json` |
+| 平台搜索 | `motif-toolbox plateau`(`plateau.py`) | 依次加变体,增益 < 0.003 即停 | `results/mainline1/plateau_results.json`, `plateau_run.log` |
 
 ### 关键数字(6 虫聚合)
 
@@ -78,9 +78,9 @@ W14-kmeans-ridge −2.4(发散)。去漂移只能救细胞空间线性模型。
 
 ---
 
-## 主线 2:bakeoff/(`bakeoff/results/SUMMARY.md` 等四份报告)
+## 主线 2:生成模型与 gKDR 估计(`results/bakeoff/` 下 SUMMARY.md 等四份报告)
 
-### 2A 生成模型竞赛(2026-09-08/09,`bakeoff.py` + Colab/Kaggle GPU)
+### 2A 生成模型竞赛(2026-09-08/09,`motif_toolbox/bakeoff.py` + Colab/Kaggle GPU)
 
 6 只虫的 14 维 W 轨迹,条件于前 30 lattice 帧,各模型生成 4 条 ~1100 帧 rollout,
 用分布 + 动力学指标(不做时间对齐)对真实 W 打分。模型:deepar(GRU 自回归)、
@@ -99,12 +99,12 @@ diffusion(DDPM 段生成)、diffusion_state(DDPM + rSLDS 状态通道)、magi_li
 rslsd_lite 动力学/边缘分布最强;无单一赢家(Pareto:diffusion 结构 / rslsd_lite
 动力学 / diffusion_state 覆盖)。与旧细胞级生成器(gKDR-GMM/MLP/TCN/TSMixer)对比:
 联合隐空间模型 KL 降 4–25×,rslsd_lite 核转移比 gKDR-GMM 好 ~4×。
-详见 `bakeoff/results/SUMMARY.md`(含全部 JSON/日志/复现命令)。
+详见 `results/bakeoff/SUMMARY.md`(含全部 JSON/日志/复现命令)。
 
 ### 2B rSLDS vs gKDR-GMM 自由跑(2026-09-24 ~ 11,24 样本)
 
 同一目标细胞格点(每样本自相关选 50–110 个)上,gKDR-GMM(Octave 原仓,K∈{3,4,5},
-`gkdr_work/run_all.m` 批跑)与 rSLDS-lite(K∈{4,6},`rslsd_freerun.py`)各自由跑
+`data/gkdr_work/run_all.m` 批跑)与 rSLDS-lite(K∈{4,6},`motif_toolbox/rslsd_freerun.py`)各自由跑
 601 lattice 帧,经 TDE-RICA 投影到 14 维分量空间用 `tderica` 指标套件打分
 (`compare_tderica.py` / `evaluate_samples.py`),另在原始细胞空间直接诊断
 (`plot_freerun_results.py`)。24 样本聚合(`compare_tderica_aggregate.json`):
@@ -121,11 +121,11 @@ rslsd_lite 动力学/边缘分布最强;无单一赢家(Pareto:diffusion 结构 
 结论:rSLDS 在边缘/转移/覆盖上全面胜出(gKDR 仅保局部 Jacobian 与 DTW/Frechet);
 但原始空间诊断反转一半——rSLDS K6 在 5/24 样本上细胞爆炸、per-cell ACF@5 掉到
 0.26(真实 0.55,gKDR 0.48):分量空间指标看不见的噪声驱动问题。
-详见 `bakeoff/results/rslsd_vs_gkdr_tderica.md`(全部图、逐样本 JSON、复现)。
+详见 `results/bakeoff/rslsd_vs_gkdr_tderica.md`(全部图、逐样本 JSON、复现)。
 
-### 2C gKDR-GMM 估计极限(2026-11,`gkdr_lab/` numpy 复刻)
+### 2C gKDR-GMM 估计极限(2026-11,`motif_toolbox/gkdr.py`+`kdr.py` numpy 复刻)
 
-先用 `gkdr.py`/`kdr.py` 逐位复刻 Octave 流水线(`validate_port.py`:selicell 50/50
+先用 `motif_toolbox/gkdr.py`/`kdr.py` 逐位复刻 Octave 流水线(`motif-toolbox gkdr-validate`:selicell 50/50
 一致、B 子空间 ≤1e-8、GMM 参数 ≤2e-6),再做四组对照:
 
 - **C 条件族**(固定 B、200 行):GMM2/单高斯/kNN10/ridge 一步 R2 全在
@@ -136,65 +136,77 @@ rslsd_lite 动力学/边缘分布最强;无单一赢家(Pareto:diffusion 结构 
   200 行的样本 17 **确定性**递推第 196 步发散至 2.6×10⁷,400 行稳定。
 - **det**:`GMMpredict` 每帧每细胞独立采样 + ±3 截断是可见跳变的结构性原因。
 
-详见 `bakeoff/results/gkdr_estimation_report.md`(完整数据)、
+详见 `results/bakeoff/gkdr_estimation_report.md`(完整数据)、
 `gkdr_briefing_for_professor.md`(中文)/`_en.md`(英文)对外简报。
 
 ---
 
 ## 目录与文件清单
 
-| 路径 | 内容 | 大小 |
-|---|---|---|
-| `*.py`(根目录 4 个) | 主线 1 脚本 | 33 KB |
-| `results/`(根) | 主线 1 输出(4 JSON + 2 PNG + log) | 172 KB |
-| `bakeoff/bakeoff.py` 等 8 个 py + ipynb | 2A/2B 脚本与 Colab 入口 | — |
-| `bakeoff/bakeoff_data.npz` | 2A 自包含数据包(6 虫 W + lattice 细胞) | 7.1 MB |
-| `bakeoff/gkdr_work/` | Octave 批跑:24×common_data + 72 模型参数 + 72 自由跑 MAT | **251 MB** |
-| `bakeoff/results/` | 2A/2B/2C 全部结果:4 份 md 报告、SUMMARY、24 样本 JSON/npz、48 张图、gkdr_lab_arms/{200,400,all}、Kaggle 日志 | 54 MB |
-| `bakeoff/gkdr_lab/` | 2C numpy 复刻与 A/B/C/det 实验 | — |
+```
+motif_toolbox/   可安装包:paths/metrics/datasets + cli.py + 各实验模块
+  ├─ linearity / followups / driftrobust / plateau   主线 1(命令 e0/followups/driftrobust/plateau)
+  ├─ export_bundle / bakeoff / rslsd_freerun          2A(bakeoff)
+  ├─ compare_tderica / evaluate_samples               2B(compare/evaluate)
+  ├─ plot_freerun_results / plot_compare_tderica      2B 图(plot-freerun/plot-compare)
+  └─ gkdr / kdr / lab_a|b|c|det / validate_port       2C(gkdr-*)
+data/             与代码解耦的输入:bakeoff_data.npz(7.1 MB)、gkdr_work/(251 MB,Octave 批产物)
+results/
+  ├─ mainline1/     主线 1 输出(4 JSON + 2 PNG + log,172 KB)
+  └─ bakeoff/       2A/2B/2C 全部结果:4 份 md 报告、SUMMARY、24 样本 JSON/npz、
+                    48 张图、gkdr_lab_arms/{200,400,all}、Kaggle 日志(54 MB)
+experiments/      四组实验一键运行脚本 + bakeoff_colab.ipynb(Kaggle/Colab GPU 入口)
+```
 
 ## 外部依赖(全部在 Google Drive / 远端,本仓不可自含复现)
 
 | 依赖 | 用途 | 引用位置 |
 |---|---|---|
-| `…マイドライブ/test20220308_tderica_expansion_visualize_results_2_captured_comp_and_coeff.mat` | motif 矩阵 + 6 虫数据 | 根 4 脚本、`export_bundle.py`、`compare_tderica.py` |
+| `…マイドライブ/test20220308_tderica_expansion_visualize_results_2_captured_comp_and_coeff.mat` | motif 矩阵 + 6 虫数据 | `linearity.py` 等主线 1 模块、`export_bundle.py`、`compare_tderica.py` |
 | `…マイドライブ/cleandata_smoothened2/<id>_ratio.csv` | 24 样本清洗数据 | `evaluate_samples.py`、2B |
-| `<Drive>/TDE-RICA`(tderica Python 库) | 指标套件 | `compare_tderica.py`(PYTHONPATH) |
-| `<Drive>/gKDR-GMM`(Octave 仓) | gKDR 基线原实现 | `run_all.m`(addpath) |
+| `<Drive>/TDE-RICA`(tderica Python 库) | 指标套件 | `ELEGANS_TDERICA`,`compare_tderica.py` 导入时注入 sys.path |
+| `<Drive>/gKDR-GMM`(Octave 仓) | gKDR 基线原实现 | `data/gkdr_work/run_all.m`(addpath) |
 | Kaggle `robinlu2001/tderica-bakeoff`(+ kernel `…-full-run`) | 2A GPU 全量跑 | `kaggle_run*.log` |
 
 ## 空占位、孤立项与清理状态
 
+- 2026-12-03 重构为 toolbox:代码并入 `motif_toolbox` 包(可 `pip install -e .`),
+  数据/结果与代码解耦(`data/`、`results/`),入口统一为 `motif-toolbox` CLI;
+  外部 Drive 路径全部经 `motif_toolbox/paths.py` 的 `ELEGANS_*` 环境变量解析。
 - 2026-12-03 已清理(经批准):`__pycache__/` ×3(根、bakeoff、gkdr_lab)、
   `.DS_Store` ×2、`bakeoff/results/bakeoff_results_v4.json`(与 canonical
   `bakeoff_results.json` 逐字节相同,cmp 验证后去重)、`h3_tensors/`(115 MB,
   零引用、来源不明,用户确认删除)、`tools/` 与 `results/closure/`(含 `n2/`,
   空占位,用户确认删除)。
-- `bakeoff/results/figs/` 有 fig1/fig2/fig4,无 fig3(编号缺号,非缺文件)。
-- `rslsd_vs_gkdr_tderica.md` 的复现命令引用 `bakeoff/.venv/bin/python`,该 venv
-  已不存在,需先 `python3 -m venv .venv && pip install numpy scipy scikit-learn
-  matplotlib torch`。
+- `results/bakeoff/figs/` 有 fig1/fig2/fig4,无 fig3(编号缺号,非缺文件)。
+- `rslsd_vs_gkdr_tderica.md` 等历史报告中的复现命令为重构前路径;现统一走
+  `experiments/` 脚本或 `motif-toolbox` 子命令。
 
 ## 复现速查
 
 ```bash
-# 主线 1(根目录,仅需 numpy/scipy/sklearn + Drive .mat)
-python linearity_motif_space.py && python followups_linearity.py \
-  && python timesplit_driftrobust.py && python plateau_search.py
+# 0) 一次性安装(仓库根目录)
+python3 -m venv .venv
+.venv/bin/pip install -e ".[torch]"        # 不跑 torch 模型可省略 [torch]
 
-# 2A:先重建 venv,数据包自含
-cd bakeoff && python export_bundle.py            # 从 Drive .mat 重建 bakeoff_data.npz
-python bakeoff.py --mode full --data bakeoff_data.npz --skip-torch   # numpy 模型本地
-# torch 模型:bakeoff_colab.ipynb 或 Kaggle kernel(见 SUMMARY.md)
+# 主线 1(需 Drive .mat,可用 ELEGANS_MAT 覆盖)
+sh experiments/run_mainline1.sh            # = e0 && followups && driftrobust && plateau
 
-# 2B(gKDR 需 Octave + Drive 仓;rSLDS/评估需 venv + tderica)
+# 2A(数据包自含;先 export-bundle 重建 data/bakeoff_data.npz)
+motif-toolbox export-bundle
+motif-toolbox bakeoff --mode full --skip-torch    # numpy 模型本地
+# torch 模型:experiments/bakeoff_colab.ipynb 或 Kaggle kernel(见 SUMMARY.md)
+
+# 2B(gKDR 需 Octave + Drive 仓;rSLDS/评估需 tderica 库)
 octave --quiet --eval "addpath('<gKDR-GMM>/codes','<gKDR-GMM>/utilities'); run_all(1:24, pwd)"
-.venv/bin/python evaluate_samples.py --samples 1-24
-.venv/bin/python plot_freerun_results.py --samples 1-24 --detail 1
+motif-toolbox evaluate --samples 1-24      # freerun + compare + 聚合 → results/bakeoff/
+motif-toolbox plot-freerun --samples 1-24 --detail 1
 
-# 2C
-cd gkdr_lab && python validate_port.py && python lab_c.py \
-  && python lab_a.py --rows 200,400,950 \
-  && python lab_b.py --samples 1:24 --rows 400 --out /tmp/lab_b_400 \
-  && python lab_det.py && python report_numbers.py
+# 2C(需 data/gkdr_work/;lab 输出为 /tmp scratch)
+motif-toolbox gkdr-validate && motif-toolbox gkdr-lab-c \
+  && motif-toolbox gkdr-lab-a --rows 200,400,950 \
+  && motif-toolbox gkdr-lab-b --samples 1:24 --rows 400 --out /tmp/lab_b_400 \
+  && motif-toolbox gkdr-lab-det && motif-toolbox gkdr-report
+
+# 一键分脚本:experiments/run_{mainline1,2a_bakeoff,2b_freerun_compare,2c_gkdr_lab}.sh
 ```
